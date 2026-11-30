@@ -312,7 +312,9 @@
   btn.type = 'button';
   btn.className = 'rs__more';
   btn.setAttribute('aria-expanded', 'false');
-  list.insertAdjacentElement('afterend', btn);
+  // подсказка «Нажмите на любой пункт» стоит над кнопкой, поэтому кнопка встаёт после неё
+  const hint = list.parentElement.querySelector('.rs__hint');
+  (hint || list).insertAdjacentElement('afterend', btn);
   const set = (open) => {
     list.classList.toggle('is-collapsed', !open);
     btn.setAttribute('aria-expanded', String(open));
@@ -341,7 +343,8 @@
       k.removeAttribute('data-reveal');
       k.classList.add('is-in');
       k.setAttribute('aria-hidden', 'true');
-      k.setAttribute('inert', '');
+      // не inert: клоны остаются кликабельными и выделяемыми, из Tab-порядка ссылки убраны
+      k.querySelectorAll('a, button').forEach((el) => el.setAttribute('tabindex', '-1'));
       return k;
     });
     const loop = N > 1;
@@ -353,9 +356,11 @@
     }
 
     // левый край каждой карточки в координатах прокрутки
+    // позиции прокрутки, на которых карточки «прилипают» (с учётом scroll-padding)
     const lefts = () => {
+      const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
       const base = track.getBoundingClientRect().left - track.scrollLeft;
-      return [...track.querySelectorAll('.tile')].map((c) => c.getBoundingClientRect().left - base);
+      return [...track.querySelectorAll('.tile')].map((c) => c.getBoundingClientRect().left - base - pad);
     };
     const jump = (x) => {
       track.style.scrollBehavior = 'auto';
@@ -509,29 +514,106 @@
   });
 })();
 
-// Команда: кнопки слайдера (на узких экранах ряд листается)
+// Команда: на узких экранах ряд превращается в бесконечный слайдер (копии карточек до и после, как в каруселях кейсов)
 (() => {
   document.querySelectorAll('[data-people]').forEach((root) => {
     const track = root.querySelector('.people');
     const prev = root.querySelector('.people__btn--prev');
     const next = root.querySelector('.people__btn--next');
     if (!track) return;
-    const step = () => {
-      const it = track.querySelector('.person');
-      return it ? it.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
+    const originals = [...track.querySelectorAll('.person')];
+    const N = originals.length;
+    const mq = matchMedia('(max-width: 960px)');
+    let looped = false;
+
+    const persons = () => [...track.querySelectorAll('.person')];
+    const lefts = () => {
+      const base = track.getBoundingClientRect().left - track.scrollLeft;
+      return persons().map((c) => c.getBoundingClientRect().left - base);
+    };
+    const jump = (x) => {
+      track.style.scrollBehavior = 'auto';
+      track.scrollLeft = x;
+      track.style.scrollBehavior = '';
+    };
+    const makeClones = () => originals.map((c) => {
+      const k = c.cloneNode(true);
+      k.removeAttribute('data-reveal');
+      k.classList.add('is-in', 'is-clone');
+      k.setAttribute('aria-hidden', 'true');
+      k.querySelectorAll('a, button').forEach((el) => el.setAttribute('tabindex', '-1'));
+      return k;
+    });
+    const enable = () => {
+      if (looped || N < 2) return;
+      looped = true;
+      makeClones().forEach((k) => track.insertBefore(k, originals[0]));
+      makeClones().forEach((k) => track.appendChild(k));
+      requestAnimationFrame(() => { jump(lefts()[N]); update(); });
+    };
+    const disable = () => {
+      if (!looped) return;
+      looped = false;
+      track.querySelectorAll('.is-clone').forEach((k) => k.remove());
+      jump(0);
+      update();
+    };
+    const normalize = () => {
+      if (!looped) return;
+      const pts = lefts();
+      const sl = track.scrollLeft;
+      const period = pts[N] - pts[0];
+      if (sl < pts[N] - 1) jump(sl + period);
+      else if (sl >= pts[2 * N] - 1) jump(sl - period);
+    };
+    const go = (dir) => {
+      const pts = lefts();
+      const cur = track.scrollLeft;
+      const max = track.scrollWidth - track.clientWidth;
+      let target = dir > 0 ? pts.find((p) => p > cur + 2) : [...pts].reverse().find((p) => p < cur - 2);
+      if (target === undefined) target = dir > 0 ? max : 0;
+      track.scrollTo({ left: Math.max(0, Math.min(max, target)), behavior: 'smooth' });
     };
     const update = () => {
       const ph = track.querySelector('.person__photo');
       if (ph) root.style.setProperty('--photo-h', ph.getBoundingClientRect().height + 'px');
-      const max = track.scrollWidth - track.clientWidth - 2;
-      if (prev) prev.disabled = track.scrollLeft <= 2;
-      if (next) next.disabled = track.scrollLeft >= max;
+      if (prev) prev.disabled = false;
+      if (next) next.disabled = false;
     };
-    if (prev) prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-    if (next) next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
-    track.addEventListener('scroll', update, { passive: true });
-    addEventListener('resize', update);
+
+    if (prev) prev.addEventListener('click', () => go(-1));
+    if (next) next.addEventListener('click', () => go(1));
+    let t;
+    const settle = () => { clearTimeout(t); t = setTimeout(normalize, 140); };
+    track.addEventListener('scroll', () => { update(); settle(); }, { passive: true });
+    if ('onscrollend' in window) track.addEventListener('scrollend', normalize);
+    const sync = () => { if (mq.matches) enable(); else disable(); };
+    mq.addEventListener('change', sync);
+    addEventListener('resize', () => { sync(); update(); if (looped) jump(lefts()[N]); });
+    sync();
     update();
+  });
+})();
+
+// Этапы проекта на странице кейса: на телефоне это слайдер, точки показывают текущий этап
+(() => {
+  document.querySelectorAll('.cs-stages').forEach((list) => {
+    const items = [...list.querySelectorAll('.cs-stage')];
+    if (items.length < 2) return;
+    const dots = document.createElement('div');
+    dots.className = 'cs-stages-dots';
+    dots.setAttribute('aria-hidden', 'true');
+    dots.innerHTML = items.map(() => '<i></i>').join('');
+    list.insertAdjacentElement('afterend', dots);
+    const ds = [...dots.children];
+    const mark = () => {
+      const w = items[0].getBoundingClientRect().width + parseFloat(getComputedStyle(list).columnGap || 0);
+      const i = Math.min(items.length - 1, Math.max(0, Math.round(list.scrollLeft / (w || 1))));
+      ds.forEach((d, k) => d.classList.toggle('is-on', k === i));
+    };
+    list.addEventListener('scroll', mark, { passive: true });
+    addEventListener('resize', mark);
+    mark();
   });
 })();
 
@@ -602,4 +684,66 @@
   });
   document.body.appendChild(bar);
   requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add('is-in')));
+})();
+
+/* Case steps: expandable details */
+(() => {
+  document.querySelectorAll('.cs-step').forEach((step, i) => {
+    const body = step.querySelector('.cs-step__body');
+    const head = step.querySelector('.cs-step__head');
+    const list = step.querySelector('.cs-step__list');
+    if (!body || !head || !list) return;
+    const id = 'cs-step-list-' + i;
+    list.id = id;
+    const inner = document.createElement('div');
+    while (list.firstChild) inner.appendChild(list.firstChild);
+    list.appendChild(inner);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cs-step__toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', id);
+    btn.innerHTML = '<span class="cs-step__toggle-text">Подробнее</span><span class="cs-step__toggle-icon" aria-hidden="true"></span>';
+    head.appendChild(btn);
+    const text = btn.querySelector('.cs-step__toggle-text');
+    btn.addEventListener('click', () => {
+      const open = body.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+      text.textContent = open ? 'Свернуть' : 'Подробнее';
+    });
+  });
+})();
+
+/* Case bento: accordion on phones */
+(() => {
+  const items = [...document.querySelectorAll('.cs-bt')];
+  if (!items.length) return;
+  const mq = window.matchMedia('(max-width: 560px)');
+  const toggle = el => {
+    const open = el.classList.toggle('is-open');
+    el.setAttribute('aria-expanded', String(open));
+  };
+  const handlers = new Map();
+  const apply = () => {
+    items.forEach(el => {
+      if (mq.matches) {
+        el.setAttribute('role', 'button');
+        el.tabIndex = 0;
+        el.setAttribute('aria-expanded', String(el.classList.contains('is-open')));
+        if (!handlers.has(el)) {
+          const h = e => { if (e.type === 'click' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(el); } };
+          handlers.set(el, h);
+          el.addEventListener('click', h);
+          el.addEventListener('keydown', h);
+        }
+      } else {
+        el.removeAttribute('role'); el.removeAttribute('tabindex'); el.removeAttribute('aria-expanded');
+        el.classList.remove('is-open');
+        const h = handlers.get(el);
+        if (h) { el.removeEventListener('click', h); el.removeEventListener('keydown', h); handlers.delete(el); }
+      }
+    });
+  };
+  apply();
+  mq.addEventListener('change', apply);
 })();

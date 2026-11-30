@@ -331,6 +331,8 @@ p a, .link { text-underline-offset: 3px; }
 .svc-hero__who { justify-content: space-between; padding: clamp(24px, 3vw, 36px); border-radius: var(--r-lg); }
 .svc-hero__who .tile__text { font-size: var(--fs-lead); line-height: 1.35; color: #fff; }
 .svc-hero__who .chrome { height: 140px; margin-bottom: -8px; }
+/* «Для кого» не кнопка: при наведении не двигается */
+.js .tile.svc-hero__who.is-in:hover { transform: none; box-shadow: none; }
 @media (max-width: 860px) { .svc-hero__grid { grid-template-columns: minmax(0, 1fr); } .svc-hero__back { margin-bottom: var(--space-5); } }
 
 .task { gap: var(--space-3); min-height: 220px; }
@@ -360,6 +362,7 @@ p a, .link { text-underline-offset: 3px; }
 
 /* ---------- Карточка-«боль», которая переворачивается в окно с решением ---------- */
 .problem[data-solution] { cursor: pointer; }
+@media (min-width: 601px) { .problem[data-solution] .problem__text { padding-right: 44px; } }
 .problem__flip {
   position: absolute; top: 16px; right: 16px; display: grid; place-items: center;
   width: 34px; height: 34px; border-radius: 50%; border: 1px solid currentColor; opacity: .55;
@@ -369,8 +372,6 @@ p a, .link { text-underline-offset: 3px; }
 .problem:hover .problem__flip, .problem:focus-visible .problem__flip { opacity: 1; }
 .problem:hover .problem__flip svg, .problem:focus-visible .problem__flip svg { animation: tap-hint 900ms var(--ease-out) infinite; }
 @keyframes tap-hint { 0%, 100% { transform: translateY(0) scale(1); } 40% { transform: translateY(2px) scale(.88); } }
-@media (hover: none) { .problem__flip { animation: tap-ring 2.4s ease-out infinite; } }
-@keyframes tap-ring { 0% { box-shadow: 0 0 0 0 rgba(127,127,127,.45); } 70%, 100% { box-shadow: 0 0 0 10px rgba(127,127,127,0); } }
 @media (prefers-reduced-motion: reduce) { .problem__flip, .problem__flip svg { animation: none !important; } }
 
 .flip-lock { overflow: hidden; scrollbar-gutter: stable; }
@@ -839,7 +840,8 @@ p a, .link { text-underline-offset: 3px; }
   .rs__more { display: block; margin: var(--space-4) auto 0; padding: 12px 24px; border: 1.5px solid var(--ink-950); border-radius: var(--r-pill); background: transparent; color: var(--text); font: inherit; font-weight: var(--fw-medium); cursor: pointer; }
   .rs__more:active { background: var(--surface-accent); }
 }
-.rs__hint { margin-top: var(--space-4); text-align: center; }
+.rs__hint { margin-top: var(--space-4); text-align: center; font-size: 0.8125rem; line-height: 1.4; }
+@media (max-width: 600px) { .rs__hint { font-size: clamp(0.625rem, 3.1vw, 0.75rem); white-space: nowrap; } }
 
 /* Окно с описанием шага */
 .dlg-overlay { position: fixed; inset: 0; z-index: var(--z-overlay); }
@@ -885,7 +887,7 @@ p a, .link { text-underline-offset: 3px; }
 .page-audit .section-head { margin-bottom: var(--audit-head); }
 .page-audit .wk-top { margin-bottom: var(--space-5); }
 .page-audit .rs__hint { margin-top: var(--space-5); }
-.page-audit .rs__more { margin-top: var(--space-5); }
+.page-audit .rs__more { margin-top: var(--space-3); }
 
 /* ---------- Команда: карточки с фото ---------- */
 .people { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6, 32px) 24px; }
@@ -919,11 +921,10 @@ p a, .link { text-underline-offset: 3px; }
   display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
   border: 1px solid currentColor; opacity: .55; transition: opacity var(--dur-base) var(--ease-out);
 }
-.rs__item[role="button"] .rs__body { padding-right: 36px; }
+.rs__item[role="button"] .rs__body { padding-right: 52px; }
 .rs__tap svg { display: block; transform-origin: 50% 80%; }
 .rs__item[role="button"]:hover > .rs__tap, .rs__item[role="button"]:focus-visible > .rs__tap { opacity: 1; }
 .rs__item[role="button"]:hover .rs__tap svg, .rs__item[role="button"]:focus-visible .rs__tap svg { animation: tap-hint 900ms var(--ease-out) infinite; }
-@media (hover: none) { .rs__item[role="button"] > .rs__tap { animation: tap-ring 2.4s ease-out infinite; } }
 @media (prefers-reduced-motion: reduce) { .rs__item[role="button"] > .rs__tap, .rs__tap svg { animation: none !important; } }
 
 /* ---------- Метод: текст раскрывается по нажатию ---------- */
@@ -949,17 +950,26 @@ p a, .link { text-underline-offset: 3px; }
 /* Карточка кейса целиком кликабельна */
 .case__tag { position: relative; z-index: 1; }
 
-/* Кейс с подробной страницей: рамка, подпись и реакция на наведение */
-.case__more { position: absolute; top: clamp(20px, 2.2vw, 28px); right: clamp(20px, 2.2vw, 28px); box-sizing: border-box; height: 28px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; line-height: 1; border-radius: 999px; background: var(--surface-ink, #0b0b0b); color: var(--text-on-ink, #fff); font-size: var(--fs-micro, 12px); font-weight: var(--fw-medium, 500); text-decoration: none; z-index: 1; transform-origin: right center; transition: transform .2s var(--ease-out, ease); }
-.case__more:hover { transform: scale(1.08); }
-.case__tag { transform-origin: left center; transition: transform .2s var(--ease-out, ease); }
+/* Кейс с подробной страницей: вся карточка кликабельна, в углу значок нажатия (как у карточек «это про вас») */
+.tile.case:has(.case__more) { cursor: pointer; }
+.case__more { position: static; display: block; width: 0; height: 0; overflow: visible; color: inherit; text-decoration: none; }
+.case__more::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.case__tap {
+  position: absolute; top: clamp(16px, 1.8vw, 22px); right: clamp(16px, 1.8vw, 22px); z-index: 1; display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 50%; border: 1px solid currentColor; opacity: .55;
+  transition: opacity var(--dur-base, .2s) var(--ease-out, ease);
+}
+.case__tap svg { display: block; transform-origin: 50% 80%; }
+.tile.case:hover .case__tap, .case__more:focus-visible .case__tap { opacity: 1; }
+.tile.case:hover .case__tap svg, .case__more:focus-visible .case__tap svg { animation: tap-hint 900ms var(--ease-out, ease) infinite; }
+.case__tag { position: relative; z-index: 3; transform-origin: left center; transition: transform .2s var(--ease-out, ease); }
 .case__tag:hover { transform: scale(1.08); text-decoration: none; }
-@media (prefers-reduced-motion: reduce) { .case__more, .case__tag { transition: none; } }
-.case__more:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .case__tap, .case__tap svg, .case__tag { animation: none !important; transition: none; } }
+.case__more:focus-visible::after { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-/* Карточки кейсов: при наведении слегка увеличиваются, места хватает, чтобы не наплывать на соседние */
+/* Карточки кейсов: при наведении приподнимаются с тенью, как карточки «это про вас» (место под подъём и тень даёт padding ленты) */
 .carousel__track { column-gap: calc(var(--grid-gap) + 8px); }
-.js .carousel__track > .tile.is-in:hover { transform: none; box-shadow: none; }
+.js .carousel__track > .tile.is-in.case:not(:has(.case__more)):hover { transform: none; box-shadow: none; }
 
 /* заголовки кейсов выровнены по нижней границе шапки, даже если у одной карточки шапка выше */
 .carousel__track .case__head .tile__title { margin-top: auto; }
@@ -979,7 +989,18 @@ p a, .link { text-underline-offset: 3px; }
   .people__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
   .people__btn:disabled { opacity: .25; cursor: default; pointer-events: none; }
 }
-@media (max-width: 600px) { .people { grid-auto-columns: 100%; gap: 12px; } .people__btn { width: 28px; } .people__btn svg { width: 24px; height: 24px; } }
+@media (max-width: 600px) {
+  /* на телефоне видно две карточки, кнопки уже и ближе к краю */
+  .people-wrap { column-gap: 4px; }
+  .people { grid-auto-columns: calc((100% - 12px) / 2); gap: 12px; }
+  .people__btn { width: 24px; }
+  .people__btn svg { width: 22px; height: 22px; }
+  .person { gap: 8px; }
+  .person__photo { border-radius: 14px; }
+  .person__role { max-width: 100%; padding: 5px 9px 5px 8px; font-size: 0.6875rem; line-height: 1.2; border-radius: 0 10px 0 0; }
+  .person__name { font-size: 0.9375rem; }
+  .person__bio { font-size: 0.75rem; line-height: 1.4; }
+}
 @media (prefers-reduced-motion: reduce) { .people { scroll-behavior: auto; } }
 
 /* Подвал: контакты, исполнитель, документы */
@@ -1003,3 +1024,18 @@ p a, .link { text-underline-offset: 3px; }
 .cookie .btn:not(.btn--outline) { background: var(--accent, #ccf52b); color: var(--text-on-accent, #0b0b0b); border-color: var(--accent, #ccf52b); }
 @media (max-width: 640px) { .cookie { flex-direction: column; align-items: stretch; } .cookie__actions { justify-content: stretch; } .cookie__actions .btn { flex: 1; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .cookie { transition: none; } }
+
+/* Список-аккордеон: номер и «+» по центру шапки строки (заголовок и метка), описание раскрывается под ней */
+.method--center .method-row {
+  grid-template-columns: 48px minmax(0, 1fr) 36px; grid-template-areas: "n t x" "n c x" ". b ."; align-items: center; column-gap: var(--space-4); row-gap: 0;
+}
+.method--center .method-row__main { display: contents; }
+/* отрицательные поля: кружок не раздувает строки заголовка и метки, а центрируется по ним */
+.method--center .method-row .step__index { grid-area: n; margin: -14px 0; align-self: center; }
+.method--center .method-row__main > .h3 { grid-area: t; margin: 0; }
+.method--center .method-row__main > .chip { grid-area: c; justify-self: start; margin-top: var(--space-2); }
+.method--center .method-row__body { grid-area: b; }
+.method--center .method-row__toggle { grid-area: x; position: static; align-self: center; margin: -10px 0; }
+@media (max-width: 560px) {
+  .method--center .method-row { grid-template-columns: 40px minmax(0, 1fr) 36px; column-gap: var(--space-3); }
+}

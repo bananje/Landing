@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Кейс: локальная ИИ-инфраструктура для клиники репродукции. Собственная модель, серверы в РФ и интеграция с действующими системами для безопасной работы с чувствительными данными.">
+  <meta name="theme-color" content="#f8f8f8">
+  <title>Локальный ИИ для клиники | Кейс</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Unbounded:wght@500;700&display=swap&subset=cyrillic">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261127h">
+  <link rel="stylesheet" href="../design-system/components.css?v=20261127h">
+  <link rel="stylesheet" href="../home.css?v=20261130l">
+  <link rel="stylesheet" href="../case.css?v=20261201e">
+  <script src="../home.js?v=20261130m" defer></script>
+</head>
+<body class="page-case">
+  <header class="site-header">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="../index.html">АВТОМАТИЗАЦИЯ<span> / агентство</span></a>
+        <nav class="nav__links" aria-label="Основная навигация"><a href="../index.html#services">Что делаем</a><a href="../index.html#cases">Кейсы</a><a href="../index.html#method">Как работаем</a><a href="../index.html#team">Команда</a><a href="../index.html#faq">Вопросы</a></nav>
+        <a class="btn btn--sm header-cta" href="#apply">Обсудить проект <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        <details class="mobile-menu"><summary class="btn btn--sm btn--plain" aria-label="Открыть меню">Меню</summary><nav aria-label="Мобильная навигация"><a href="../index.html#services">Что делаем</a><a href="../index.html#cases">Кейсы</a><a href="../index.html#method">Как работаем</a><a href="../index.html#team">Команда</a><a href="../index.html#faq">Вопросы</a><a href="https://t.me/kenig_web" target="_blank" rel="noopener noreferrer">Обсудить проект ↗</a></nav></details>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="section section--wash cs-hero" aria-labelledby="h1">
+      <div class="container">
+        <a class="svc-hero__back small" href="../index.html#cases">← Все кейсы</a>
+        <div class="cs-hero__top">
+          <ul class="cs-chips" aria-label="Теги"><li class="chip chip--outline">Локальные ИИ модели</li><li class="chip chip--outline">Медицина</li><li class="chip chip--outline">Инфраструктура</li></ul>
+        </div>
+        <h1 class="display" id="h1">Локальный ИИ для клиники <span class="muted-part">чувствительные данные остаются в вашем контуре</span></h1>
+        <p class="lead cs-hero__lead">Перевели работу с персональными данными на собственную ИИ-инфраструктуру и сохранили действующие процессы и интеграции клиники.</p>
+        <div class="cs-stats"><article class="cs-stat cs-stat--ink" data-reveal><b>Локально</b><h3>Собственная модель</h3><p>Запросы обрабатываются внутри инфраструктуры клиники</p></article><article class="cs-stat cs-stat--lime" data-reveal><b>РФ</b><h3>Серверы в России</h3><p>Вычисления размещены на территории страны</p></article><article class="cs-stat" data-reveal><b>152-ФЗ</b><h3>С учётом закона</h3><p>Инфраструктура спроектирована под требования к персональным данным</p></article><article class="cs-stat" data-reveal><b>Без смены</b><h3>Процессов клиники</h3><p>Модель подключена к уже работающим системам</p></article></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">о проекте</span>
+          <h2 class="h2" id="about-title">Не отказ от ИИ, <span class="muted-part">а следующий шаг к собственному</span></h2>
+          <p class="lead">Клиника уже активно использовала ИИ в бизнес-процессах. Дальше масштабировать его мешало одно: часть задач требует обработки персональных и чувствительных данных пациентов, включая биометрические (при их обработке).</p>
+        </div>
+        <div class="cs-about">
+          <div class="cs-about__main">
+            <dl class="cs-meta">
+              <div><dt>Клиент</dt><dd>Крупная клиника репродуктивной медицины</dd></div>
+              <div><dt>Сфера</dt><dd>Медицина, обработка персональных данных пациентов</dd></div>
+              <div><dt>Услуга</dt><dd>Локальные ИИ модели</dd></div>
+            </dl>
+            <p class="cs-about__text">Для медицинской организации это особенно чувствительная категория информации: требования к хранению, обработке и передаче строгие. Использовать привычные облачные ИИ-инструменты везде без дополнительной оценки было нельзя.</p>
+          </div>
+          <div class="cs-about__goal">
+            <div class="cs-grid cs-grid--tasks"><article class="cs-card" data-reveal><span class="cs-card__n" aria-hidden="true">01</span><h3>Безопасный ИИ</h3><p>Работать с чувствительными данными без передачи внешним ИИ-сервисам.</p></article><article class="cs-card cs-card--lime" data-reveal><span class="cs-card__n" aria-hidden="true">02</span><h3>Контроль над данными</h3><p>Развернуть модель и инфраструктуру, которыми управляет сама клиника.</p></article><article class="cs-card cs-card--ink" data-reveal><span class="cs-card__n" aria-hidden="true">03</span><h3>Сохранить архитектуру</h3><p>Не ломать уже внедрённые процессы и программные системы.</p></article></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--wash" aria-labelledby="prob-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">с чем столкнулся бизнес</span>
+          <h2 class="h2" id="prob-title">Существующая ИИ-инфраструктура <span class="muted-part">не позволяла масштабироваться</span></h2>
+          <p class="lead">Цифровизация клиники ушла далеко, но дальше упёрлась в требования к безопасности данных.</p>
+        </div>
+        <ol class="cs-chain" aria-label="Схема риска"><li class="cs-chain__step">Медицинские данные</li><li class="cs-chain__step">Внешний ИИ-сервис</li><li class="cs-chain__step is-last is-risk">Риск передачи чувствительной информации</li></ol>
+        <ol class="cs-rows cs-rows--cards"><li class="cs-row" data-reveal><span class="cs-row__n" aria-hidden="true">01</span><h3>Ограничения на внешние модели</h3><p>Передача чувствительных данных во внешние сервисы требует отдельной оценки правовых оснований. Привычные облачные инструменты нельзя было использовать для всех процессов без проверки.</p></li><li class="cs-row cs-row--hot" data-reveal><span class="cs-row__n" aria-hidden="true">02</span><h3>Риск нарушить закон</h3><p>Клиника должна обеспечить обработку персональных данных по 152-ФЗ, включая требования к локализации баз данных граждан РФ и защите информации.</p></li><li class="cs-row" data-reveal><span class="cs-row__n" aria-hidden="true">03</span><h3>ИИ не масштабировался</h3><p>Часть процессов оставалась вне автоматизации именно из-за ограничений безопасности данных.</p></li><li class="cs-row" data-reveal><span class="cs-row__n" aria-hidden="true">04</span><h3>Нельзя ломать IT-архитектуру</h3><p>У клиники были собственные программные решения. Менять всё ради нового ИИ было нецелесообразно, нужен был безопасный контур поверх существующего.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="section cs-dark" aria-labelledby="sol-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">решение</span>
+          <h2 class="h2" id="sol-title">Собственный ИИ-контур <span class="muted-part">внутри клиники</span></h2>
+          <p class="lead">Мы не отказывались от ИИ и не ограничивали цифровизацию. Разработали независимый вычислительный контур: подобрали инфраструктуру, развернули модель и подключили её к существующим системам.</p>
+        </div>
+        <div class="cs-ba"><div class="cs-ba__row cs-ba__row--before" data-reveal><span class="cs-ba__label">Внешний ИИ</span><ol class="cs-ba__chain"><li class="cs-ba__step">Внутренние системы клиники</li><li class="cs-ba__step">Запрос во внешний ИИ-сервис</li><li class="cs-ba__step is-hot is-last">Обработка вне инфраструктуры клиники</li></ol><p>Данные уходят за пределы клиники: нужна отдельная оценка условий обработки.</p></div><div class="cs-ba__row cs-ba__row--after" data-reveal><span class="cs-ba__label">Локальный ИИ</span><span class="cs-ba__zone">Инфраструктура на территории РФ</span><ol class="cs-ba__chain"><li class="cs-ba__step">Внутренние системы клиники</li><li class="cs-ba__step">Локальный защищённый контур</li><li class="cs-ba__step is-hot">Собственная ИИ-модель</li><li class="cs-ba__step is-last">Результат во внутренние системы</li></ol><p>Вычисления выполняются внутри контролируемого контура, а сотрудники работают в привычных инструментах.</p></div></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="stages-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">этапы проекта</span>
+          <h2 class="h2" id="stages-title">Как мы это построили, <span class="muted-part">четыре этапа</span></h2>
+          <p class="lead">От проектирования инфраструктуры до безопасной обработки данных внутри клиники.</p>
+        </div>
+        <ol class="cs-steps"><li class="cs-step" data-reveal><span class="cs-step__n" aria-hidden="true">01</span><div class="cs-step__body"><div class="cs-step__head"><span class="cs-step__tag">Этап 1</span><h3>Проектирование инфраструктуры</h3><p>Проанализировали процессы клиники, используемые программы и требования к обработке информации, чтобы выбрать инфраструктуру для стабильной работы локальной модели.</p></div><div class="cs-step__list"><ul class="cs-check"><li>Требования к размещению мощностей на территории РФ</li><li>Характер и объём обрабатываемых данных</li><li>Нужная производительность ИИ-модели</li><li>Требования к информационной безопасности</li><li>Совместимость с существующими системами</li><li>Возможности дальнейшего масштабирования</li></ul><p class="cs-step__note"><strong>Результат</strong>подобрали серверную инфраструктуру и определили конфигурацию локального ИИ-контура, готовую к работе в реальных процессах.</p></div></div></li><li class="cs-step" data-reveal><span class="cs-step__n" aria-hidden="true">02</span><div class="cs-step__body"><div class="cs-step__head"><span class="cs-step__tag">Этап 2</span><h3>Развёртывание собственной модели</h3><p>В отличие от облачных сервисов, вычисления выполняются внутри инфраструктуры клиники: информацию пациентов не нужно отправлять во внешние ИИ-сервисы.</p></div><div class="cs-step__list"><ul class="cs-check"><li>Подготовили серверную инфраструктуру</li><li>Подобрали и развернули локальную языковую модель</li><li>Настроили программное окружение</li><li>Организовали доступ к модели из внутренних систем</li><li>Настроили взаимодействие с прикладными инструментами клиники</li></ul></div></div></li><li class="cs-step" data-reveal><span class="cs-step__n" aria-hidden="true">03</span><div class="cs-step__body"><div class="cs-step__head"><span class="cs-step__tag">Этап 3</span><h3>Интеграция с действующими системами</h3><p>Вместе с IT-командой заказчика подключили локальный контур к используемым инструментам, не создавая отдельную систему в стороне от бизнеса.</p></div><div class="cs-step__list"><ul class="cs-check"><li>Внешний ИИ-компонент заменён на собственную модель</li><li>Внутренние системы обращаются к модели для задач ИИ</li><li>Работа с чувствительными данными возможна внутри контура</li></ul><p class="cs-step__note"><strong>Результат</strong>клинике не пришлось отказываться от внедрённых ИИ-процессов и перестраивать их архитектуру.</p></div></div></li><li class="cs-step" data-reveal><span class="cs-step__n" aria-hidden="true">04</span><div class="cs-step__body"><div class="cs-step__head"><span class="cs-step__tag">Этап 4</span><h3>Безопасная обработка данных</h3><p>Запросы с персональными и другими чувствительными данными обрабатываются собственной моделью без передачи внешним ИИ-провайдерам.</p></div><div class="cs-step__list"><ul class="cs-check"><li>Контроль доступа к системе</li><li>Разграничение прав пользователей</li><li>Защита каналов передачи информации</li><li>Безопасность серверной инфраструктуры</li></ul></div></div></li></ol>
+      </div>
+    </section>
+
+    <section class="section section--wash" aria-labelledby="sec-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">безопасность</span>
+          <h2 class="h2" id="sec-title">Локальный сервер — <span class="muted-part">это ещё не вся защита</span></h2>
+          <p class="lead">Безопасность обеспечивается не только размещением модели внутри. Для защиты информации учитывали и организационные меры вокруг контура.</p>
+        </div>
+        <ul class="cs-sec"><li class="cs-sec__item" data-reveal>Контроль доступа к системе</li><li class="cs-sec__item" data-reveal>Разграничение прав пользователей</li><li class="cs-sec__item" data-reveal>Защита каналов передачи информации</li><li class="cs-sec__item" data-reveal>Безопасность серверной инфраструктуры</li><li class="cs-sec__item" data-reveal>Контроль хранения и обработки данных</li><li class="cs-sec__item" data-reveal>Журналирование действий и обращений</li><li class="cs-sec__item" data-reveal>Управление резервным копированием</li></ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="gets-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">итог</span>
+          <h2 class="h2" id="gets-title">Что получил бизнес</h2>
+          <p class="lead">Клиника не отказалась от ИИ из-за требований безопасности, а перешла к собственной контролируемой инфраструктуре.</p>
+        </div>
+        <div class="cs-bento"><article class="cs-bt cs-bt--lime cs-bt--w4" data-reveal><span class="cs-bt__n" aria-hidden="true">01</span><h3>Собственная локальная модель</h3><p>Клиника больше не зависит исключительно от внешних ИИ-провайдеров и сама управляет моделью.</p></article><article class="cs-bt cs-bt--w2" data-reveal><span class="cs-bt__n" aria-hidden="true">02</span><h3>Данные внутри контура</h3><p>В настроенных локальных сценариях персональная информация не передаётся внешним ИИ-сервисам.</p></article><article class="cs-bt cs-bt--ink cs-bt--w2" data-reveal><span class="cs-bt__n" aria-hidden="true">03</span><h3>Инфраструктура в РФ</h3><p>Серверы размещены с учётом требований к локализации персональных данных.</p></article><article class="cs-bt cs-bt--muted cs-bt--w4" data-reveal><span class="cs-bt__n" aria-hidden="true">04</span><h3>Процессы сохранены</h3><p>Локальная модель подключена к действующим системам, отказываться от внедрённых инструментов не пришлось.</p></article><article class="cs-bt cs-bt--w4" data-reveal><span class="cs-bt__n" aria-hidden="true">05</span><h3>Основа для масштабирования</h3><p>Клиника может расширять ИИ на новые внутренние процессы, заранее оценивая требования к данным и безопасности.</p></article><article class="cs-bt cs-bt--muted cs-bt--w2" data-reveal><span class="cs-bt__n" aria-hidden="true">06</span><h3>Контроль и развитие</h3><p>Использование модели, инфраструктуры и дальнейшее развитие ИИ под контролем клиники.</p></article></div>
+      </div>
+    </section>
+
+    <section class="section" id="apply" aria-labelledby="final-title">
+      <div class="container">
+        <div class="final" data-reveal>
+          <div class="rays" aria-hidden="true"></div>
+          <span class="eyebrow">заявка</span>
+          <h2 class="display final__title" id="final-title">ИИ должен работать на бизнес, <span class="muted-part">а не создавать риски</span></h2>
+          <div class="final__row">
+            <div class="final__cta"><a class="btn btn--lime" href="https://t.me/kenig_web" target="_blank" rel="noopener noreferrer">Обсудить проект <span class="btn__arrow" aria-hidden="true">↗</span></a></div>
+            <p><strong style="color:var(--accent);font-weight:500">Что дальше.</strong> Ответим в течение рабочего дня, обсудим вашу задачу и предложим подходящий вариант сотрудничества с оценкой стоимости и сроков.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="container footer">
+    <a class="brand" href="../index.html">АВТОМАТИЗАЦИЯ<span> / агентство</span></a>
+    <div class="footer__links"><a href="../index.html#services">Все услуги ↑</a></div>
+    <div class="footer__legal">
+      <div class="footer__col">
+        <h3 class="footer__h">Контакты</h3>
+        <a href="https://t.me/kenig_web" target="_blank" rel="noopener noreferrer">Telegram: @kenig_web</a>
+        <span>Почта: <em class="footer__todo">[заполнить]</em></span>
+        <span>Телефон: <em class="footer__todo">[заполнить]</em></span>
+      </div>
+      <div class="footer__col">
+        <h3 class="footer__h">Исполнитель</h3>
+        <span><em class="footer__todo">[ИП Фамилия Имя Отчество]</em></span>
+        <span>ИНН <em class="footer__todo">[заполнить]</em></span>
+        <span>ОГРНИП <em class="footer__todo">[заполнить]</em></span>
+      </div>
+      <div class="footer__col">
+        <h3 class="footer__h">Документы</h3>
+        <a href="../privacy.html">Политика конфиденциальности</a>
+        <a href="../personal-data.html">Обработка персональных данных</a>
+        <a href="../cookies.html">Политика cookie</a>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 Автоматизация</p>
+  </footer>
+</body>
+</html>

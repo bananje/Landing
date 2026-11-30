@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Кейс: CRM для сети автосервисов — заказ-наряды, график, склад, Telegram-боты, чаты и рассылки.">
+  <meta name="theme-color" content="#f8f8f8">
+  <title>CRM для сети автосервисов | Кейс</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Unbounded:wght@500;700&display=swap&subset=cyrillic">
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261127h">
+  <link rel="stylesheet" href="../design-system/components.css?v=20261127h">
+  <link rel="stylesheet" href="../home.css?v=20261130l">
+  <link rel="stylesheet" href="../case.css?v=20261201e">
+  <script src="../home.js?v=20261130m" defer></script>
+</head>
+<body class="page-case">
+  <header class="site-header">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="../index.html">АВТОМАТИЗАЦИЯ<span> / агентство</span></a>
+        <nav class="nav__links" aria-label="Основная навигация"><a href="../index.html#services">Что делаем</a><a href="../index.html#cases">Кейсы</a><a href="../index.html#method">Как работаем</a><a href="../index.html#team">Команда</a><a href="../index.html#faq">Вопросы</a></nav>
+        <a class="btn btn--sm header-cta" href="#apply">Обсудить проект <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        <details class="mobile-menu"><summary class="btn btn--sm btn--plain" aria-label="Открыть меню">Меню</summary><nav aria-label="Мобильная навигация"><a href="../index.html#services">Что делаем</a><a href="../index.html#cases">Кейсы</a><a href="../index.html#method">Как работаем</a><a href="../index.html#team">Команда</a><a href="../index.html#faq">Вопросы</a><a href="https://t.me/kenig_web" target="_blank" rel="noopener noreferrer">Обсудить проект ↗</a></nav></details>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="section section--wash cs-hero" aria-labelledby="h1">
+      <div class="container">
+        <a class="svc-hero__back small" href="../index.html#cases">← Все кейсы</a>
+        <div class="cs-hero__top">
+          <ul class="cs-chips" aria-label="Теги"><li class="chip chip--outline">B2B</li><li class="chip chip--outline">CRM</li><li class="chip chip--outline">UI/UX</li><li class="chip chip--outline">Разработка</li></ul>
+        </div>
+        <h1 class="display" id="h1">CRM для сети автосервисов <span class="muted-part">единая система заказ-нарядов, графика, склада и общения с клиентами</span></h1>
+        <p class="lead cs-hero__lead">Рабочее место администратора и мастера: заказы, график по филиалам, справочник клиентов с автомобилями, склад запчастей, Telegram-боты, чаты и рассылки.</p>
+        <figure class="cs-lap cs-lap--hero"><div class="cs-lap__screen"><img src="../images/cases/auto/d-orders.webp" alt="Список заказов в CRM для сети автосервисов" loading="lazy"></div><div class="cs-lap__base" aria-hidden="true"></div></figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">о проекте</span>
+          <h2 class="h2" id="about-title">Сеть работает <span class="muted-part">в одной системе</span></h2>
+          <p class="lead">Заказы, записи и клиенты больше не живут в таблицах, мессенджерах и записных книжках. Всё собрано в одной CRM, которую используют все филиалы.</p>
+        </div>
+        <div class="cs-about">
+          <div class="cs-about__main">
+            <dl class="cs-meta">
+              <div><dt>Клиент</dt><dd>Сеть автосервисов</dd></div>
+              <div><dt>Сфера</dt><dd>Техническое обслуживание и ремонт легковых автомобилей</dd></div>
+              <div><dt>Срок</dt><dd>Сентябрь – ноябрь 2026</dd></div>
+            </dl>
+            <p class="cs-about__text">Сеть вела заказы в разных таблицах и мессенджерах, историю клиента приходилось искать вручную, а запись шла по телефону. Нужна была единая система для всех филиалов, в которой администратор, мастер и клиент работают с одним заказом.</p>
+            <ul class="cs-tags cs-tags--stack" aria-label="Технологии"><li>React</li><li>TypeScript</li><li>Vite</li><li>ASP.NET Core</li><li>PostgreSQL</li><li>SignalR</li><li>Telegram Bot API</li><li>Rossko</li></ul>
+          </div>
+          <div class="cs-about__goal">
+            <div class="cs-grid cs-grid--tasks"><article class="cs-card" data-reveal><span class="cs-card__n" aria-hidden="true">01</span><h3>Заказ без бумаги и пересылок</h3><p>Заказ-наряд собирается в одной карточке: клиент, авто, работы, детали и оплата, без таблиц и мессенджеров между постом и администратором.</p></article><article class="cs-card cs-card--lime" data-reveal><span class="cs-card__n" aria-hidden="true">02</span><h3>Единая база клиентов и авто</h3><p>Все филиалы работают с одним справочником. История обращений видна сразу, а не в записной книжке мастера.</p></article><article class="cs-card cs-card--ink" data-reveal><span class="cs-card__n" aria-hidden="true">03</span><h3>Запись и общение в Telegram</h3><p>Клиент записывается через бота, получает рассылки и пишет в чат, а сотрудники видят расписание в своём боте.</p></article></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sol-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">решение</span>
+          <h2 class="h2" id="sol-title">Вместо таблиц <span class="muted-part">собственная CRM для автосервиса</span></h2>
+          <p class="lead">Сначала собрали кликабельный прототип и согласовали путь заказа вместе с администраторами, потом разработали систему.</p>
+        </div>
+        <div class="cs-duo cs-duo--solo" data-shots>
+          <div class="cs-duo__main">
+            <div class="cs-tabs-wrap"><div class="cs-tabs" role="tablist" aria-label="Раздел CRM"><button class="cs-tab is-active" type="button" role="tab" aria-selected="true" data-key="orders">Заказы</button><button class="cs-tab" type="button" role="tab" aria-selected="false" data-key="order">Карточка заказа</button><button class="cs-tab" type="button" role="tab" aria-selected="false" data-key="schedule">График</button><button class="cs-tab" type="button" role="tab" aria-selected="false" data-key="clients">Справочник</button><button class="cs-tab" type="button" role="tab" aria-selected="false" data-key="chats">Чаты</button><button class="cs-tab" type="button" role="tab" aria-selected="false" data-key="mailings">Рассылки</button><button class="cs-tab" type="button" role="tab" aria-selected="false" data-key="services">Услуги</button><button class="cs-tab" type="button" role="tab" aria-selected="false" data-key="stock">Склад</button></div></div>
+            <div class="cs-shot cs-shot--lap"><img class="cs-shot__img is-active" data-key="orders" src="../images/cases/auto/d-orders.webp" alt="Список заказов со статусами и канбан" loading="eager" draggable="false"><img class="cs-shot__img" data-key="order" src="../images/cases/auto/d-order.webp" alt="Карточка заказ-наряда: клиент, авто, работы, детали и оплата" loading="lazy" draggable="false"><img class="cs-shot__img" data-key="schedule" src="../images/cases/auto/d-schedule.webp" alt="График по филиалам, постам и мастерам" loading="lazy" draggable="false"><img class="cs-shot__img" data-key="clients" src="../images/cases/auto/d-clients.webp" alt="Справочник клиентов и их автомобилей" loading="lazy" draggable="false"><img class="cs-shot__img" data-key="chats" src="../images/cases/auto/d-chats.webp" alt="Чаты с клиентами" loading="lazy" draggable="false"><img class="cs-shot__img" data-key="mailings" src="../images/cases/auto/d-mailings.webp" alt="Рассылки по клиентам с привязанным Telegram-ботом" loading="lazy" draggable="false"><img class="cs-shot__img" data-key="services" src="../images/cases/auto/d-services.webp" alt="Каталог услуг: длительность, цена и число выполнений" loading="lazy" draggable="false"><img class="cs-shot__img" data-key="stock" src="../images/cases/auto/d-stock.webp" alt="Склад запчастей и каталог поставщика" loading="lazy" draggable="false"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--wash" aria-labelledby="stages-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">этапы</span>
+          <h2 class="h2" id="stages-title">Этапы проекта</h2>
+          <p class="lead">Для реализации проекта были чётко проработаны этапы работы, которые позволили достичь поставленных целей и создать эффективное решение для клиента.</p>
+        </div>
+        <ol class="cs-stages cs-stages--4"><li class="cs-stage" data-reveal><span class="cs-stage__n" aria-hidden="true">01</span><h3>Аналитика</h3><ul class="cs-tags"><li>Анализ процессов сервиса</li><li class="is-dark">Интервью с администраторами</li><li class="is-dark">Сбор требований</li><li>Карта заказ-наряда</li></ul><p class="cs-stage__days">5–7 дней</p></li><li class="cs-stage" data-reveal><span class="cs-stage__n" aria-hidden="true">02</span><h3>Прототип, дизайн</h3><ul class="cs-tags"><li>Структура разделов</li><li class="is-dark">Кликабельный прототип</li><li class="is-dark">Дизайн-система</li><li>Дизайн экранов</li></ul><p class="cs-stage__days">10–14 дней</p></li><li class="cs-stage" data-reveal><span class="cs-stage__n" aria-hidden="true">03</span><h3>Разработка, интеграции</h3><ul class="cs-tags"><li class="is-dark">Заказы и график</li><li>Клиенты и склад</li><li class="is-dark">Telegram-боты</li><li>Каталог поставщика</li><li class="is-dark">Тестирование</li></ul><p class="cs-stage__days">30–40 дней</p></li><li class="cs-stage" data-reveal><span class="cs-stage__n" aria-hidden="true">04</span><h3>Запуск, обучение</h3><ul class="cs-tags"><li class="is-dark">Перенос данных</li><li>Обучение сотрудников</li><li>Поддержка</li></ul><p class="cs-stage__days">5–7 дней</p></li></ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="shop-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">как устроена система</span>
+          <h2 class="h2" id="shop-title">Не таблица заказов, <span class="muted-part">а рабочий инструмент сервиса</span></h2>
+        </div>
+        <div class="cs-grid cs-grid--shop"><article class="cs-card" data-reveal><span class="cs-card__n" aria-hidden="true">01</span><h3>Заказ-наряд от заявки до оплаты</h3><p>Клиент, автомобиль, работы, детали, скидка и оплата в одной карточке. Статус меняется по шагам, долг по заказу виден сразу.</p></article><article class="cs-card" data-reveal><span class="cs-card__n" aria-hidden="true">02</span><h3>График по филиалам</h3><p>Записи и визиты по сервис-центрам, постам и мастерам. Заявка из бота сразу попадает в график.</p></article><article class="cs-card" data-reveal><span class="cs-card__n" aria-hidden="true">03</span><h3>Клиенты и их автомобили</h3><p>Справочник с историей обращений: клиент, автомобили, прошлые заказы. Из карточки можно создать новый заказ.</p></article><article class="cs-card" data-reveal><span class="cs-card__n" aria-hidden="true">04</span><h3>Telegram-боты</h3><p>Клиентский бот записывает на сервис и принимает рассылки, бот сотрудников показывает график и статус заказа.</p></article><article class="cs-card" data-reveal><span class="cs-card__n" aria-hidden="true">05</span><h3>Склад и каталог поставщика</h3><p>Остатки запчастей, штрихкоды и поиск в каталоге Rossko прямо из заказа, без перехода на сайт поставщика.</p></article><article class="cs-card" data-reveal><span class="cs-card__n" aria-hidden="true">06</span><h3>Чаты и рассылки</h3><p>Переписка с клиентами в одном окне и рассылки по выбранной аудитории: все клиенты, с активными заказами, визит завтра.</p></article></div>
+      </div>
+    </section>
+
+    <section class="section section--wash" aria-labelledby="tg-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">telegram</span>
+          <h2 class="h2" id="tg-title">Запись и расписание <span class="muted-part">прямо в мессенджере</span></h2>
+          <p class="lead">Клиент записывается к мастеру за минуту, а сотрудник открывает бота и видит свой день.</p>
+        </div>
+        <div class="cs-bots">
+          <article class="cs-chat" data-reveal>
+            <header class="cs-chat__bar"><span class="cs-chat__ava" aria-hidden="true">A</span><div><b>Бот автосервиса</b><small>для клиентов</small></div></header>
+            <div class="cs-chat__body">
+              <p class="cs-msg cs-msg--me">/book</p>
+              <p class="cs-msg">Выберите дату записи</p>
+              <p class="cs-msg cs-msg--me">Завтра, 11:30</p>
+              <p class="cs-msg">Что нужно сделать с автомобилем?</p>
+              <p class="cs-msg cs-msg--me">Диагностика ходовой</p>
+              <p class="cs-msg cs-msg--ok">Готово. Заявка создана, ждём вас завтра в 11:30</p>
+            </div>
+            <p class="cs-win__cap">Заявка попадает в график и в список заказов со статусом «Заявка»</p>
+          </article>
+          <article class="cs-chat" data-reveal>
+            <header class="cs-chat__bar"><span class="cs-chat__ava cs-chat__ava--ink" aria-hidden="true">С</span><div><b>Бот сотрудников</b><small>для мастеров и администраторов</small></div></header>
+            <div class="cs-chat__body">
+              <p class="cs-msg cs-msg--me">/today</p>
+              <p class="cs-msg">Сегодня: 4 визита<br>10:00 Замена масла<br>11:30 Диагностика ходовой<br>13:00 Замена колодок</p>
+              <p class="cs-msg cs-msg--me">/order 1048</p>
+              <p class="cs-msg">Заказ № 1048: в работе<br>Долг по заказу: 7 400 ₽</p>
+              <p class="cs-msg cs-msg--ok">Заказ № 1046 переведён в статус «Готов»</p>
+            </div>
+            <p class="cs-win__cap">Расписание, статус и долг по заказу, уведомления о смене статуса</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="apply" aria-labelledby="final-title">
+      <div class="container">
+        <div class="final" data-reveal>
+          <div class="rays" aria-hidden="true"></div>
+          <span class="eyebrow">заявка</span>
+          <h2 class="display final__title" id="final-title">Хотите так же? <span class="muted-part">Расскажите о задаче</span></h2>
+          <div class="final__row">
+            <div class="final__cta"><a class="btn btn--lime" href="https://t.me/kenig_web" target="_blank" rel="noopener noreferrer">Обсудить проект <span class="btn__arrow" aria-hidden="true">↗</span></a></div>
+            <p><strong style="color:var(--accent);font-weight:500">Что дальше.</strong> Ответим в течение рабочего дня, обсудим вашу задачу и предложим подходящий вариант сотрудничества с оценкой стоимости и сроков.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="container footer">
+    <a class="brand" href="../index.html">АВТОМАТИЗАЦИЯ<span> / агентство</span></a>
+    <div class="footer__links"><a href="../index.html#services">Все услуги ↑</a></div>
+    <div class="footer__legal">
+      <div class="footer__col">
+        <h3 class="footer__h">Контакты</h3>
+        <a href="https://t.me/kenig_web" target="_blank" rel="noopener noreferrer">Telegram: @kenig_web</a>
+        <span>Почта: <em class="footer__todo">[заполнить]</em></span>
+        <span>Телефон: <em class="footer__todo">[заполнить]</em></span>
+      </div>
+      <div class="footer__col">
+        <h3 class="footer__h">Исполнитель</h3>
+        <span><em class="footer__todo">[ИП Фамилия Имя Отчество]</em></span>
+        <span>ИНН <em class="footer__todo">[заполнить]</em></span>
+        <span>ОГРНИП <em class="footer__todo">[заполнить]</em></span>
+      </div>
+      <div class="footer__col">
+        <h3 class="footer__h">Документы</h3>
+        <a href="../privacy.html">Политика конфиденциальности</a>
+        <a href="../personal-data.html">Обработка персональных данных</a>
+        <a href="../cookies.html">Политика cookie</a>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 Автоматизация</p>
+  </footer>
+</body>
+</html>
