@@ -246,11 +246,11 @@
         <div class="dlg__box">
           <button class="dlg__close" type="button" aria-label="Закрыть">×</button>
           <div class="dlg__content">
-            <div class="dlg__top"><span class="dlg__n">${esc(d.n)}</span><span class="${esc(item.querySelector('.rs__pill').className)}">${esc(d.group)}</span></div>
+            <div class="dlg__top"><span class="dlg__n">${esc(d.n)}</span></div>
             <h3 class="dlg__title">${esc(title)}</h3>
             <div><span class="dlg__label">Как проходит</span><p class="dlg__text">${esc(d.how)}</p></div>
             <div class="dlg__time"><span class="dlg__label">Ваше время</span>${esc(d.time)}</div>
-            <div class="dlg__res"><span class="dlg__label">Что получите</span>${esc(d.result)}</div>
+            ${d.result ? `<div class="dlg__res"><span class="dlg__label">Что получите</span>${esc(d.result)}</div>` : ''}
           </div>
         </div>
       </div>`;
