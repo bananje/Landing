@@ -639,6 +639,8 @@
 .cs-rows--cards .cs-row--hot h3 { background: none; }
 .cs-rows--cards .cs-row--hot p { color: var(--text); }
 .cs-rows--cards .cs-row--hot .cs-row__n { color: var(--text); }
+.cs-rows--cards .cs-row .link { margin-top: auto; font-size: var(--fs-small); font-weight: var(--fw-medium); color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.cs-rows--cards .cs-row .link:hover { text-decoration-thickness: 2px; }
 @media (max-width: 760px) {
   .cs-rows--cards { display: flex; gap: 10px; margin-inline: -16px; padding: 2px 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .cs-rows--cards::-webkit-scrollbar { display: none; }
