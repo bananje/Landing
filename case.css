@@ -647,3 +647,10 @@
   .cs-rows--cards .cs-row { flex: 0 0 82%; scroll-snap-align: start; min-height: 0; padding-top: 56px; grid-template-columns: none; }
   .cs-rows--cards .cs-row p { grid-column: auto; }
 }
+
+/* Протык: широкие скрины (веб-платформа 1886×855) */
+.cs-shot--wide { aspect-ratio: 1886 / 855; }
+.cs-stage__text { margin: 0; color: var(--text-muted, #5a5a5a); line-height: 1.45; }
+.cs-bt--w6 { grid-column: span 6; }
+@media (max-width: 960px) { .cs-bt--w6 { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .cs-bt--w6 { grid-column: auto; } }
