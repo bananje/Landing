@@ -747,3 +747,54 @@
   apply();
   mq.addEventListener('change', apply);
 })();
+
+
+// Услуги: одна картинка на все карточки, каждая показывает свой фрагмент
+(() => {
+  const acc = document.querySelector('.acc');
+  if (!acc) return;
+  const cards = [...acc.querySelectorAll('.svc')];
+  const RATIO = 1960 / 610;
+  const apply = () => {
+    const a = acc.getBoundingClientRect();
+    const zones = cards.map((c) => c.querySelector('.chrome--art')).filter(Boolean);
+    if (!zones.length) return;
+    // картинка на ширину ряда, кадрируется по зоне каждой карточки
+    const w = a.width * 0.98;
+    const shift = (a.width - w) / 2;
+    cards.forEach((c) => {
+      const crop = c.querySelector('.acc-crop');
+      if (!crop) return;
+      crop.style.setProperty('--aw', w + 'px');
+      crop.style.setProperty('--ox', (c.getBoundingClientRect().left - a.left - shift) + 'px');
+    });
+  };
+  let raf = 0, until = 0;
+  const loop = () => { apply(); if (performance.now() < until) raf = requestAnimationFrame(loop); else raf = 0; };
+  const kick = (ms = 1000) => { until = performance.now() + ms; if (!raf) raf = requestAnimationFrame(loop); };
+  apply();
+  addEventListener('resize', () => kick(200));
+  addEventListener('load', () => kick(300));
+  new MutationObserver(() => kick(1000)).observe(acc, { attributes: true, subtree: true, attributeFilter: ['class'] });
+  acc.addEventListener('transitionrun', () => kick(1000));
+  cards.forEach((c) => { c.addEventListener('pointerenter', () => kick(1000)); c.addEventListener('focusin', () => kick(1000)); });
+})();
+
+
+// Почему локальный ИИ: описание раскрывается по кнопке (одно открытое за раз)
+(() => {
+  const rows = [...document.querySelectorAll('.why2__row')];
+  rows.forEach((row) => {
+    const btn = row.querySelector('.why2__toggle');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const open = !row.classList.contains('is-open');
+      rows.forEach((r) => {
+        r.classList.remove('is-open');
+        const b = r.querySelector('.why2__toggle');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+      if (open) { row.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+})();
