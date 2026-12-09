@@ -1040,6 +1040,7 @@ p a, .link { text-underline-offset: 3px; }
 .cookie__text { margin: 0; }
 .cookie__text a { color: inherit; text-underline-offset: 3px; }
 .cookie__actions { display: flex; gap: 8px; flex: none; }
+.cookie .btn { padding: 4px 18px; justify-content: center; text-align: center; }
 .cookie .btn--outline { color: #fff; border-color: rgba(255,255,255,.5); background: transparent; }
 .cookie .btn:not(.btn--outline) { background: var(--accent, #ccf52b); color: var(--text-on-accent, #0b0b0b); border-color: var(--accent, #ccf52b); }
 @media (max-width: 640px) { .cookie { flex-direction: column; align-items: stretch; } .cookie__actions { justify-content: stretch; } .cookie__actions .btn { flex: 1; justify-content: center; } }
@@ -1090,3 +1091,33 @@ p a, .link { text-underline-offset: 3px; }
 
 /* белая карточка: без градиентного затухания скульптуры */
 .svc--white .chrome--art .acc-crop { -webkit-mask-image: none; mask-image: none; }
+
+/* Команда: карточки с вырезанными фото на едином градиентном фоне  */
+.person__photo { background: radial-gradient(120% 78% at 50% 80%, #86ad14 0%, #35490a 46%, #0b0b0b 100%); aspect-ratio: 4 / 5; border-radius: 24px; }
+.person__photo > img { object-fit: cover; object-position: 50% 100%; }
+.person__photo > svg { width: 58%; margin-bottom: 18%; fill: #fff; opacity: .22; }
+.person__photo .person__role, .person__photo--lime .person__role { background: rgba(20, 20, 20, .5); color: #fff; -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); border-top: 1px solid rgba(255,255,255,.16); border-right: 1px solid rgba(255,255,255,.16); box-sizing: border-box; }
+
+/* Варианты фона фото команды, набор 3: градиенты */
+.person__photo { box-shadow: none; }
+/* 1. Лайм, плавно уходящий в светлый низ */
+.person__photo--bg-lime { background: linear-gradient(180deg, #ccf52b 0%, #e2fa86 45%, #f6fbdc 100%); }
+/* 2. Чёрный снизу вверх переходит в лайм */
+.person__photo--bg-ink { background: linear-gradient(0deg, #0b0b0b 0%, #1d2a05 30%, #7ea10f 70%, #ccf52b 100%); }
+/* 3. Лайм по диагонали переходит в серебристо-серый */
+.person__photo--bg-pale { background: linear-gradient(150deg, #ccf52b 0%, #dfe9b0 38%, #d4d4d0 70%, #a9a9a4 100%); }
+/* 4. «Аврора»: тёмный фон с двумя размытыми лаймовыми пятнами */
+.person__photo--bg-chrome { background: radial-gradient(55% 45% at 22% 25%, rgba(204,245,43,.85) 0%, rgba(204,245,43,0) 70%), radial-gradient(50% 40% at 85% 70%, rgba(150,200,20,.65) 0%, rgba(150,200,20,0) 70%), linear-gradient(180deg, #111 0%, #0b0b0b 100%); }
+/* Единый фон для всех: градиент Ульяны */
+.person__photo, .person__photo--bg-lime, .person__photo--bg-ink, .person__photo--bg-pale, .person__photo--bg-chrome { background: linear-gradient(150deg, #ccf52b 0%, #dfe9b0 38%, #d4d4d0 70%, #a9a9a4 100%); }
+/* Плашка с должностью: темнее и со слабой тенью текста, чтобы текст читался и на светлом фоне, и на тёмной одежде */
+.person__photo .person__role, .person__photo--lime .person__role { background: rgba(14, 14, 14, .66); text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+/* Единый сплошной лаймовый фон фото команды */
+.person__photo, .person__photo--bg-lime, .person__photo--bg-ink, .person__photo--bg-pale, .person__photo--bg-chrome { background: var(--accent, #ccf52b); }
+/* Единый сплошной чёрный фон фото команды */
+.person__photo, .person__photo--bg-lime, .person__photo--bg-ink, .person__photo--bg-pale, .person__photo--bg-chrome { background: var(--ink-950, #0b0b0b); }
+/* Единый сплошной светлый фон фото команды */
+.person__photo, .person__photo--bg-lime, .person__photo--bg-ink, .person__photo--bg-pale, .person__photo--bg-chrome { background: var(--surface-strong, #e8e8e4); }
+/* Плашка должности отступает от краёв карточки, чтобы скругление угла не обрезало вторую строку текста */
+.person__photo .person__role, .person__photo--lime .person__role { left: 8px; bottom: 8px; max-width: calc(100% - 16px); border-radius: 14px; border: 1px solid rgba(255,255,255,.16); }
+@media (max-width: 640px) { .person__photo .person__role { left: 6px; bottom: 6px; max-width: calc(100% - 12px); border-radius: 11px; } }
